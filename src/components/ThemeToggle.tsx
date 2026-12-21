@@ -1,40 +1,26 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { SunIcon, MoonIcon, SystemIcon } from './icons/SocialIcons';
-
-type ThemeMode = 'light' | 'dark' | 'system';
+import { SunIcon, MoonIcon } from './icons/SocialIcons';
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemeMode>('system');
+  const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
   const transitionTimer = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = (localStorage.getItem('theme') as ThemeMode) || 'system';
-    setTheme(savedTheme);
-    applyTheme(savedTheme, false);
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemChange = () => {
-      const currentStored = localStorage.getItem('theme');
-      if (!currentStored || currentStored === 'system') {
-        applyTheme('system', true);
-      }
-    };
-
-    mediaQuery.addEventListener('change', handleSystemChange);
-    return () => mediaQuery.removeEventListener('change', handleSystemChange);
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const dark = stored === 'dark' || stored === 'light' ? stored === 'dark' : prefersDark;
+    setIsDark(dark);
+    applyTheme(dark, false);
   }, []);
 
-  const applyTheme = (mode: ThemeMode, animate = true) => {
+  const applyTheme = (dark: boolean, animate = true) => {
     const root = document.documentElement;
-    const isDark =
-      mode === 'dark' ||
-      (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-    // Apply smooth CSS transition during theme change
+    // Smooth cross-fade during the switch rather than an instant flip.
     if (animate && mounted) {
       root.classList.add('theme-transition');
       if (transitionTimer.current) clearTimeout(transitionTimer.current);
@@ -43,69 +29,55 @@ export function ThemeToggle() {
       }, 350);
     }
 
-    if (isDark) {
+    if (dark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
   };
 
-  const handleSelect = (mode: ThemeMode) => {
-    setTheme(mode);
+  const handleToggle = () => {
+    const next = !isDark;
+    setIsDark(next);
     try {
-      localStorage.setItem('theme', mode);
+      localStorage.setItem('theme', next ? 'dark' : 'light');
     } catch {
-      // LocalStorage access restricted
+      // localStorage access restricted
     }
-    applyTheme(mode, true);
+    applyTheme(next, true);
   };
 
   // Prevent layout shift during SSR hydration
   if (!mounted) {
-    return (
-      <div
-        className="inline-flex items-center gap-1 p-1 rounded-apple bg-neutral-200/60 dark:bg-neutral-800/80 border border-neutral-300/40 dark:border-neutral-700/40"
-        aria-hidden="true"
-      >
-        <div className="w-7 h-7" />
-        <div className="w-7 h-7" />
-        <div className="w-7 h-7" />
-      </div>
-    );
+    return <div className="w-[52px] h-7" aria-hidden="true" />;
   }
 
-  const options: { mode: ThemeMode; label: string; icon: React.ReactNode }[] = [
-    { mode: 'light', label: 'Light appearance', icon: <SunIcon size={14} /> },
-    { mode: 'system', label: 'System appearance', icon: <SystemIcon size={14} /> },
-    { mode: 'dark', label: 'Dark appearance', icon: <MoonIcon size={14} /> },
-  ];
-
   return (
-    <div
-      role="radiogroup"
-      aria-label="Appearance switcher"
-      className="inline-flex items-center gap-0.5 p-1 rounded-apple bg-white/80 dark:bg-[#161617]/80 backdrop-blur-md border border-[#E5E5E7] dark:border-[#28282D] shadow-apple-sm transition-colors"
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={handleToggle}
+      className="group relative w-[52px] h-7 rounded-full bg-black/[0.04] dark:bg-white/[0.05] border border-[#E5E5E7]/70 dark:border-[#28282D]/70 transition-colors active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6D9FEA]"
     >
-      {options.map(({ mode, label, icon }) => {
-        const isActive = theme === mode;
-        return (
-          <button
-            key={mode}
-            type="button"
-            role="radio"
-            aria-checked={isActive}
-            aria-label={label}
-            onClick={() => handleSelect(mode)}
-            className={`relative flex items-center justify-center w-7 h-7 rounded-[10px] text-xs transition-all duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6D9FEA] ${
-              isActive
-                ? 'bg-[#171717] dark:bg-[#F5F5F7] text-white dark:text-black shadow-apple-sm font-semibold'
-                : 'text-[#777777] hover:text-[#171717] dark:text-[#8E8E93] dark:hover:text-neutral-200'
-            }`}
-          >
-            {icon}
-          </button>
-        );
-      })}
-    </div>
+      {/* Faint track icons, always present, so the switch reads at a glance */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 flex items-center justify-between px-[7px] text-[#C7C7CB] dark:text-[#48484C] transition-colors"
+      >
+        <SunIcon size={12} />
+        <MoonIcon size={12} />
+      </span>
+
+      {/* Sliding knob carrying the active icon */}
+      <span
+        aria-hidden="true"
+        className="absolute top-0.5 left-0.5 flex items-center justify-center w-6 h-6 rounded-full bg-[#171717] dark:bg-[#F5F5F7] text-white dark:text-black shadow-[0_1px_2px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.12)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-90"
+        style={{ transform: `translateX(${isDark ? 24 : 0}px)` }}
+      >
+        {isDark ? <MoonIcon size={13} /> : <SunIcon size={13} />}
+      </span>
+    </button>
   );
 }
