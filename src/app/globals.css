@@ -147,7 +147,7 @@ html.dark .tech-grid-pattern {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 1px;
   pointer-events: none;
   background: linear-gradient(
     135deg,
