@@ -17,13 +17,13 @@ export function Navbar() {
     const height = nav.offsetHeight;
     const instance = liquidGlass(nav, {
       scale: -Math.min(height * 0.5, height * 0.9),
-      chroma: 3,
+      chroma: 6, // stronger rainbow/chromatic-aberration fringe at the edges
       border: 0.15,
       mapBlur: 6,
-      blur: Math.min(10, Math.max(3, (height * 4.5) / 100)),
+      blur: Math.min(6, Math.max(1.5, (height * 2.5) / 100)), // less blur than before
       saturate: 1.25,
       radius: height / 2, // the nav is a pill (rounded-full)
-      fallbackBlur: 10,
+      fallbackBlur: 8, // less blur on the Safari/Firefox fallback too
     });
 
     return () => instance.destroy();
