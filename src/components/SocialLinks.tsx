@@ -1,7 +1,9 @@
 'use client';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React, { useState } from 'react';
-import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { socialLinks, SocialLink } from '@/config/socials';
 import {
   YouTubeIcon,
@@ -28,9 +30,7 @@ function SocialCard({ link, index }: { link: SocialLink; index: number }) {
   const [hovered, setHovered] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const handleCopyLink = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(link.url);
       setCopied(true);
@@ -56,33 +56,19 @@ function SocialCard({ link, index }: { link: SocialLink; index: number }) {
             }
       }
     >
-      <motion.a
-        href={link.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative flex items-center justify-between w-full p-3.5 sm:p-4 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card hover:shadow-apple-hover hover:border-[#D0D0D5] dark:hover:border-[#333338] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA] transition-all select-none overflow-hidden"
-        aria-label={`Open ${link.name} (${link.handle})`}
-        onHoverStart={() => setHovered(true)}
-        onHoverEnd={() => setHovered(false)}
-        whileHover={shouldReduceMotion ? {} : { y: -2 }}
-        whileTap={shouldReduceMotion ? {} : { scale: 0.988, y: 0 }}
-        transition={{ type: 'spring' as const, stiffness: 400, damping: 26 }}
-      >
-        {/* Subtle accent hover wash */}
-        <AnimatePresence>
-          {hovered && !shouldReduceMotion && (
-            <motion.div
-              className="absolute inset-0 bg-neutral-50/60 dark:bg-[#19191D] pointer-events-none"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.12 }}
-            />
-          )}
-        </AnimatePresence>
-
+      <GlassCard tint={0.55} className="group flex items-center w-full p-3.5 sm:p-4 rounded-2xl select-none">
+        {/* The link covers the whole card; the copy button sits above it. */}
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${link.name} (${link.handle})`}
+          className="absolute inset-0 rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+        />
         {/* Left: Platform Icon + Details */}
-        <div className="relative flex items-center gap-3.5 min-w-0">
+        <div className="pointer-events-none relative flex items-center gap-3.5 min-w-0 flex-1">
           {/* Icon Box */}
           <div
             className={`flex items-center justify-center w-11 h-11 rounded-xl bg-neutral-100 dark:bg-[#1C1C1F] text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#6D9FEA] transition-colors shrink-0 ${hovered && !shouldReduceMotion ? 'icon-wiggle' : ''}`}
@@ -111,46 +97,20 @@ function SocialCard({ link, index }: { link: SocialLink; index: number }) {
           </div>
         </div>
 
-        {/* Right Action Buttons */}
-        <div className="relative flex items-center gap-1.5 shrink-0 ml-3">
-          {/* Copy Direct URL */}
-          <button
-            type="button"
+        <div className="relative flex items-center gap-2 shrink-0 ml-3">
+          <GlassButton
+            size="sm"
+            className="w-10 !px-0"
             onClick={handleCopyLink}
             aria-label={`Copy link for ${link.name}`}
             title="Copy URL"
-            className="flex items-center justify-center w-8 h-8 rounded-lg text-neutral-400 dark:text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#1F1F24] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6D9FEA]"
-          >
-            <AnimatePresence mode="wait">
-              {copied ? (
-                <motion.span
-                  key="check"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0 }}
-                  className="text-emerald-500"
-                >
-                  <CheckIcon size={14} />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="copy"
-                  initial={{ scale: 0.8 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0.8 }}
-                >
-                  <CopyIcon size={14} />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </button>
-
-          {/* External Link Arrow */}
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg text-neutral-400 dark:text-neutral-500 group-hover:text-[#6D9FEA] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+            icon={copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+          />
+          <span className="pointer-events-none" aria-hidden="true">
             <ArrowUpRightIcon size={16} />
-          </div>
+          </span>
         </div>
-      </motion.a>
+      </GlassCard>
     </motion.div>
   );
 }

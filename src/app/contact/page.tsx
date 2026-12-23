@@ -1,5 +1,7 @@
 'use client';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -23,7 +25,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F8] dark:bg-[#0C0C0E] text-[#171717] dark:text-[#F5F5F7] px-4 py-12 sm:py-16 transition-colors duration-200">
+    <div className="min-h-screen glass-backdrop text-[#171717] dark:text-[#F5F5F7] px-4 py-12 sm:py-16 transition-colors duration-200">
       <main className="w-full max-w-2xl mx-auto flex flex-col gap-8 text-left">
         {/* Navigation Back */}
         <motion.div
@@ -65,8 +67,8 @@ export default function ContactPage() {
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, delay: 0.1 }}
-          className="p-6 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card flex flex-col gap-4"
         >
+      <GlassCard tint={0.55} className="p-6 rounded-2xl flex flex-col gap-4">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#777777] dark:text-[#8E8E93]">
               Direct Inquiries
@@ -80,29 +82,21 @@ export default function ContactPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <motion.a
-              href={`mailto:${email}?subject=Project%20Collaboration`}
-              rel="noopener noreferrer"
-              whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#171717] dark:bg-[#F5F5F7] text-white dark:text-black font-medium text-xs shadow-apple-sm hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
-            >
-              <span>Compose Message</span>
-              <ArrowUpRightIcon size={14} />
-            </motion.a>
+            <GlassButton asChild material="tinted" className="bg-neutral-900 text-white dark:bg-neutral-100 dark:text-black" icon={<ArrowUpRightIcon size={14} />}>
+            <a href={`mailto:${email}?subject=Project%20Collaboration`}>Compose Message</a>
+          </GlassButton>
 
-            <motion.button
-              type="button"
-              onClick={handleCopyEmail}
-              aria-label="Copy email address"
-              whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-neutral-100 dark:bg-[#1C1C20] hover:bg-neutral-200 dark:hover:bg-[#252528] text-xs font-mono text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
-            >
-              {copied ? <CheckIcon size={13} className="text-emerald-500" /> : <CopyIcon size={13} />}
-              <span>{copied ? 'Email Copied!' : email}</span>
-            </motion.button>
+            <GlassButton
+            onClick={handleCopyEmail}
+            aria-label="Copy email address"
+            className="font-mono"
+            iconPosition="start"
+            icon={copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+          >
+            {copied ? 'Email Copied!' : email}
+          </GlassButton>
           </div>
+      </GlassCard>
         </motion.div>
 
         {/* Social Direct Message Channels */}
@@ -118,12 +112,12 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {socialLinks.map((link) => (
+              <GlassCard key={link.id} tint={0.55} className="rounded-2xl">
               <a
-                key={link.id}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-sm hover:border-[#D0D0D5] dark:hover:border-[#333338] transition-all flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
+                className="p-3.5 rounded-[inherit] flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
               >
                 <div>
                   <p className="text-xs font-semibold text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#6D9FEA] transition-colors">
@@ -135,6 +129,7 @@ export default function ContactPage() {
                 </div>
                 <ArrowUpRightIcon size={14} className="text-neutral-400 group-hover:text-[#6D9FEA] transition-colors" />
               </a>
+              </GlassCard>
             ))}
           </div>
         </motion.div>

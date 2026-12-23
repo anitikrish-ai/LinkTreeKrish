@@ -1,6 +1,18 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* The site toggles dark mode with <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour behind the page, so the glass has something to bend. */
+.glass-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(109, 159, 234, 0.35), transparent 28rem),
+    radial-gradient(circle at 92% 34%, rgba(175, 110, 230, 0.26), transparent 30rem),
+    radial-gradient(circle at 8% 62%, rgba(64, 196, 180, 0.22), transparent 30rem),
+    radial-gradient(circle at 88% 88%, rgba(240, 130, 160, 0.22), transparent 28rem);
+}
 
 :root {
   --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -133,49 +145,6 @@ html.dark .tech-grid-pattern {
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-}
-
-/* Liquid glass nav: a bright specular edge + faint tint so the refraction
-   (applied inline via liquidGlass(), see src/lib/liquidGlass.ts) reads as
-   glass. The inline backdrop-filter set by that function always wins; this
-   only supplies the border highlight and a tint for the frosted fallback. */
-.nav-glass {
-  position: relative;
-}
-.nav-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.85),
-    rgba(255, 255, 255, 0.06) 32%,
-    rgba(255, 255, 255, 0.06) 68%,
-    rgba(255, 255, 255, 0.6)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-html.dark .nav-glass::before {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.4),
-    rgba(255, 255, 255, 0.04) 32%,
-    rgba(255, 255, 255, 0.04) 68%,
-    rgba(255, 255, 255, 0.28)
-  );
-}
-/* Frosted fallback (Safari/Firefox, set by liquidGlass() via lg-fallback) —
-   a touch more tint since there's no refraction to carry the glass look. */
-.nav-glass.lg-fallback {
-  background-color: rgba(255, 255, 255, 0.55) !important;
-}
-html.dark .nav-glass.lg-fallback {
-  background-color: rgba(20, 20, 22, 0.6) !important;
 }
 
 /* Scroll-bar polish */

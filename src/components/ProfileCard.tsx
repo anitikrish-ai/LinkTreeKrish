@@ -1,5 +1,6 @@
 'use client';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import React, { useState } from 'react';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { profileConfig } from '@/config/profile';
@@ -59,61 +60,16 @@ export function ProfileCard() {
         </div>
 
         {/* ── Interactive Copy Handle ── */}
-        <motion.button
-          type="button"
+        <GlassButton
+          size="sm"
           onClick={handleCopyUsername}
           aria-label={`Copy handle ${profileConfig.username}`}
           title="Click to copy handle"
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0.2 }
-              : { type: 'spring' as const, stiffness: 360, damping: 22, delay: 0.2 }
-          }
-          whileHover={shouldReduceMotion ? {} : { scale: 1.03, y: -1 }}
-          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-          className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#161617] hover:bg-neutral-50 dark:hover:bg-[#1E1E22] text-xs font-mono font-medium text-neutral-600 dark:text-neutral-300 border border-neutral-200/90 dark:border-neutral-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA] shadow-apple-sm mt-0.5"
+          className="mt-1 font-mono"
+          icon={copied ? <CheckIcon size={11} /> : <CopyIcon size={11} />}
         >
-          <span>{profileConfig.username}</span>
-
-          <AnimatePresence mode="wait">
-            {copied ? (
-              <motion.span
-                key="check"
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0 }}
-                className="text-emerald-600 dark:text-emerald-400"
-              >
-                <CheckIcon size={11} />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="copy"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0.8 }}
-                className="text-neutral-400 dark:text-neutral-500 group-hover:text-neutral-700 dark:group-hover:text-neutral-200 transition-colors"
-              >
-                <CopyIcon size={11} />
-              </motion.span>
-            )}
-          </AnimatePresence>
-
-          <AnimatePresence>
-            {copied && (
-              <motion.span
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 'auto' }}
-                exit={{ opacity: 0, width: 0 }}
-                className="text-[10px] font-sans font-medium text-emerald-600 dark:text-emerald-400 overflow-hidden whitespace-nowrap"
-              >
-                Copied!
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
+          {copied ? 'Copied!' : profileConfig.username}
+        </GlassButton>
       </div>
 
       {/* ── Headline: Developer · UI Designer · Digital Creator ── */}

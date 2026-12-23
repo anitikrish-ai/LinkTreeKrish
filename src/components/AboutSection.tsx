@@ -1,5 +1,6 @@
 'use client';
 
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { profileConfig } from '@/config/profile';
@@ -21,8 +22,8 @@ export function AboutSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-10px' }}
         transition={{ duration: 0.25 }}
-        className="p-5 sm:p-6 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card flex flex-col gap-4 text-left"
       >
+      <GlassCard tint={0.55} className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
         <p className="text-sm sm:text-base font-medium text-[#171717] dark:text-[#F5F5F7] leading-relaxed">
           {profileConfig.about.lead}
         </p>
@@ -47,6 +48,7 @@ export function AboutSection() {
             ))}
           </div>
         </div>
+      </GlassCard>
       </motion.div>
     </section>
   );

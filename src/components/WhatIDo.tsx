@@ -1,5 +1,6 @@
 'use client';
 
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { whatIDoPillars, PillarItem } from '@/config/whatIDo';
@@ -62,8 +63,8 @@ function PillarCard({ pillar, index }: { pillar: PillarItem; index: number }) {
         duration: 0.2,
         delay: index * 0.05,
       }}
-      className="p-4 sm:p-5 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card hover:border-[#D0D0D5] dark:hover:border-[#333338] transition-all flex flex-col justify-between text-left group"
     >
+      <GlassCard tint={0.55} className="h-full p-4 sm:p-5 rounded-2xl flex flex-col justify-between text-left group">
       <div>
         <div className="flex items-center gap-3 mb-3">
           <div className="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-[#1C1C20] flex items-center justify-center text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#6D9FEA] transition-colors shrink-0">
@@ -94,6 +95,7 @@ function PillarCard({ pillar, index }: { pillar: PillarItem; index: number }) {
           </span>
         ))}
       </div>
+      </GlassCard>
     </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { featuredProjects, ProjectItem } from '@/config/projects';
@@ -17,8 +18,8 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
         duration: 0.2,
         delay: index * 0.05,
       }}
-      className="p-5 sm:p-6 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card hover:border-[#D0D0D5] dark:hover:border-[#333338] transition-all flex flex-col justify-between text-left group"
     >
+      <GlassCard tint={0.55} className="h-full p-5 sm:p-6 rounded-2xl flex flex-col justify-between text-left group">
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
@@ -75,6 +76,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           <span className="font-mono text-[11px]">Repository</span>
         </a>
       </div>
+      </GlassCard>
     </motion.div>
   );
 }

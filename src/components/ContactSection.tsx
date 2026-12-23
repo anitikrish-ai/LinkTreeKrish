@@ -1,5 +1,7 @@
 'use client';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -35,8 +37,8 @@ export function ContactSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-10px' }}
         transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-        className="p-5 sm:p-6 rounded-apple bg-white dark:bg-[#141416] border border-[#E5E5E7] dark:border-[#242427] shadow-apple-card flex flex-col gap-4 text-left"
       >
+      <GlassCard tint={0.55} className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
         <div className="flex flex-col gap-1">
           <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#171717] dark:text-[#F5F5F7]">
             Have an ambitious project in mind?
@@ -49,29 +51,20 @@ export function ContactSection() {
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2.5 pt-2">
           {/* Direct Email link */}
-          <motion.a
-            href={`mailto:${directEmail}?subject=Project%20Collaboration%20Inquiry`}
-            rel="noopener noreferrer"
-            whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#171717] dark:bg-[#F5F5F7] text-white dark:text-black font-medium text-xs shadow-apple-sm hover:opacity-90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
-          >
-            <span>Send Email</span>
-            <ArrowUpRightIcon size={13} />
-          </motion.a>
+          <GlassButton asChild material="tinted" className="bg-neutral-900 text-white dark:bg-neutral-100 dark:text-black" icon={<ArrowUpRightIcon size={14} />}>
+            <a href={`mailto:${directEmail}?subject=Project%20Collaboration`}>Send Email</a>
+          </GlassButton>
 
           {/* Copy email button */}
-          <motion.button
-            type="button"
+          <GlassButton
             onClick={handleCopyEmail}
-            aria-label="Copy direct email address"
-            whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
-            whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-neutral-100 dark:bg-[#1C1C20] hover:bg-neutral-200 dark:hover:bg-[#252528] text-xs font-mono text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
+            aria-label="Copy email address"
+            className="font-mono"
+            iconPosition="start"
+            icon={copiedEmail ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
           >
-            {copiedEmail ? <CheckIcon size={13} className="text-emerald-500" /> : <CopyIcon size={13} />}
-            <span>{copiedEmail ? 'Email Copied!' : directEmail}</span>
-          </motion.button>
+            {copiedEmail ? 'Email Copied!' : directEmail}
+          </GlassButton>
 
           {/* Dedicated contact page link */}
           <Link
@@ -82,6 +75,7 @@ export function ContactSection() {
             <ArrowUpRightIcon size={12} />
           </Link>
         </div>
+      </GlassCard>
       </motion.div>
     </section>
   );

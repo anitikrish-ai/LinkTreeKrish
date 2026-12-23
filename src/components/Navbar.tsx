@@ -1,40 +1,15 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
 import { profileConfig } from '@/config/profile';
-import { liquidGlass } from '@/lib/liquidGlass';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 
 export function Navbar() {
-  const navRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    const nav = navRef.current;
-    if (!nav) return;
-
-    const height = nav.offsetHeight;
-    const instance = liquidGlass(nav, {
-      scale: -Math.min(height * 0.62, height * 0.9), // a bit stronger bulge for a more visible bend
-      chroma: 6, // rainbow/chromatic-aberration fringe at the edges
-      border: 0.15,
-      mapBlur: 8, // slightly smoother edge curvature now that scale is a bit higher
-      blur: 1, // minimal backdrop blur — almost all of the glass look comes from the refraction itself
-      saturate: 1.3,
-      radius: height / 2, // the nav is a pill (rounded-full)
-      fallbackBlur: 8, // Safari/Firefox fallback (no refraction there, so this carries the whole look)
-    });
-
-    return () => instance.destroy();
-  }, []);
-
   return (
     <header className="fixed top-3 left-0 right-0 z-40 px-4 select-none pointer-events-none">
-      <div
-        ref={navRef}
-        className="nav-glass max-w-2xl mx-auto flex items-center justify-between p-1.5 rounded-full bg-white/75 dark:bg-[#141416]/80 border border-[#E5E5E7]/80 dark:border-[#242427]/80 shadow-apple-sm pointer-events-auto transition-colors"
-      >
+      <GlassCard live blur={4} tint={0.45} className="max-w-2xl mx-auto flex items-center justify-between p-1.5 rounded-full pointer-events-auto">
         {/* Left: Brand Monogram / Name */}
         <Link
           href="/"
@@ -87,7 +62,7 @@ export function Navbar() {
         <div className="relative z-[1] flex items-center gap-1.5">
           <ThemeToggle />
         </div>
-      </div>
+      </GlassCard>
     </header>
   );
 }

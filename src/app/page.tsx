@@ -15,7 +15,7 @@ import { adsenseConfig } from '@/config/adsense';
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#F7F7F8] dark:bg-[#0C0C0E] text-[#171717] dark:text-[#F5F5F7] transition-colors duration-200">
+    <div className="relative min-h-screen flex flex-col glass-backdrop text-[#171717] dark:text-[#F5F5F7] transition-colors duration-200">
       {/* ── Scroll Progress Line ── */}
       <ScrollProgress />
 
