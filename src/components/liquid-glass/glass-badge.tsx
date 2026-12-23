@@ -56,7 +56,7 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
     let still = false
     let rate = 1
     let hovered = false
-    const snap = { canvas: document.createElement('canvas'), small: document.createElement('canvas'), stale: true, at: 0 }
+    const snap = { canvas: document.createElement('canvas'), small: document.createElement('canvas'), stale: true }
 
     const measure = () => {
       w = host.offsetWidth
@@ -119,12 +119,10 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
               const dpr = back.getTransform().a
               back.translate(padX, padTop)
               // What sits behind the badge, painted at a quarter resolution: a cheap blur.
-              const now = performance.now()
               const W = back.canvas.width
               const H = back.canvas.height
-              if (snap.stale || now - snap.at > 500) {
+              if (snap.stale) {
                 snap.stale = false
-                snap.at = now
                 const sw = Math.max(1, Math.round(W / 4))
                 const sh = Math.max(1, Math.round(H / 4))
                 snap.small.width = sw

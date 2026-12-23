@@ -1,6 +1,6 @@
 'use client';
 
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { featuredProjects, ProjectItem } from '@/config/projects';
@@ -19,7 +19,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
         delay: index * 0.05,
       }}
     >
-      <SurfaceCard className="h-full p-5 sm:p-6 rounded-2xl flex flex-col justify-between text-left group">
+      <GlassCard tint={0.55} className="h-full p-5 sm:p-6 rounded-2xl flex flex-col justify-between text-left group">
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
@@ -76,7 +76,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           <span className="font-mono text-[11px]">Repository</span>
         </a>
       </div>
-      </SurfaceCard>
+      </GlassCard>
     </motion.div>
   );
 }

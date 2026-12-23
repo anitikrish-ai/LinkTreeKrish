@@ -56,7 +56,6 @@ html.dark {
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
 import { profileConfig } from '@/config/profile';
-import { SurfaceCard } from '@/components/SurfaceCard';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 
 const sections = [
@@ -90,11 +90,11 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-3 left-0 right-0 z-40 px-4 select-none pointer-events-none">
+      <header data-glass-skip className="fixed top-3 left-0 right-0 z-40 px-4 select-none pointer-events-none">
         <div
           className={`mx-auto transition-[max-width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${compact ? 'max-w-xl' : 'max-w-2xl'}`}
         >
-          <SurfaceCard className="flex items-center justify-between p-1.5 rounded-full pointer-events-auto">
+          <GlassCard blur={4} tint={0.45} className="flex items-center justify-between p-1.5 rounded-full pointer-events-auto">
             <Link
               href="/"
               className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
@@ -108,16 +108,16 @@ export function Navbar() {
 
             <div className="hidden sm:block">{tabs('sm')}</div>
 
-            <ThemeToggle />
-          </SurfaceCard>
+            <span data-glass-still className="inline-flex"><ThemeToggle /></span>
+          </GlassCard>
         </div>
       </header>
 
       {/* Phones get the sections as a bottom bar. */}
-      <nav aria-label="Page Navigation" className="sm:hidden fixed bottom-3 inset-x-0 z-40 flex justify-center px-2 pointer-events-none">
-        <SurfaceCard className="rounded-full pointer-events-auto">
+      <nav data-glass-skip aria-label="Page Navigation" className="sm:hidden fixed bottom-3 inset-x-0 z-40 flex justify-center px-2 pointer-events-none">
+        <GlassCard blur={6} tint={0.6} className="rounded-full pointer-events-auto">
           {tabs('sm')}
-        </SurfaceCard>
+        </GlassCard>
       </nav>
 
       {sections.map(({ value }) => (

@@ -1261,7 +1261,7 @@ export function GlassLayer({
     const io = new IntersectionObserver(([entry]) => {
       view.visible = entry.isIntersecting
       dirty()
-    })
+    }, { rootMargin: swell ? '100px 0px' : '600px 0px' })
     io.observe(host)
     const ro = new ResizeObserver(dirty)
     ro.observe(host)
@@ -1282,9 +1282,18 @@ export function GlassLayer({
     // scrolls under the glass is read as the page behind still glass is, and one that scrolls
     // elsewhere on the page is nothing to the glass: it draws nothing. (What the rim mirrors of a
     // box that scrolls beside it is the engine's to take again: see `around` on GlassView.)
+    let pinned = false
+    for (let el: HTMLElement | null = host; el && !pinned; el = el.parentElement) {
+      const position = getComputedStyle(el).position
+      pinned = position === 'fixed' || position === 'sticky'
+    }
     const onScroll = (e: Event) => {
       const box = e.target instanceof Element ? e.target : null
-      if (!box) page.scrolled = true
+      if (!box) {
+        // Glass that moves with the page keeps the same backdrop: its canvas just scrolls along.
+        if ((!pinned || host.closest('[data-glass-still]')) && !live) return
+        page.scrolled = true
+      }
       else if (box.contains(host)) page.stale = true
       else {
         const a = box.getBoundingClientRect()

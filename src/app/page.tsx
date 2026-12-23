@@ -1,3 +1,4 @@
+import { SmoothScroll } from '@/components/SmoothScroll';
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { HeroBanner } from '@/components/HeroBanner';
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen flex flex-col glass-backdrop pb-16 sm:pb-0 text-[#171717] dark:text-[#F5F5F7] transition-colors duration-200">
       {/* ── Scroll Progress Line ── */}
+      <SmoothScroll />
       <ScrollProgress />
 
       {/* ── Floating Navbar ── */}
