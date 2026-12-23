@@ -19,7 +19,7 @@ export function HeroBanner() {
 
   // ── Subtle Scroll Parallax ──
   const { scrollY } = useScroll();
-  const imageY = useSpring(useTransform(scrollY, [0, 300], [0, -25]), { stiffness: 90, damping: 22 });
+  const imageY = useTransform(scrollY, [0, 300], [0, -25]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || !bannerRef.current) return;
@@ -59,7 +59,7 @@ export function HeroBanner() {
 
         {/* Background Image Texture */}
         <motion.div
-          className="absolute inset-0 w-full h-full opacity-35 dark:opacity-25 pointer-events-none"
+          className="absolute inset-0 w-full h-full will-change-transform opacity-35 dark:opacity-25 pointer-events-none"
           style={shouldReduceMotion ? {} : { y: imageY }}
         >
           <Image

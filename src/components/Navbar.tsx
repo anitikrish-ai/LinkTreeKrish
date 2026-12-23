@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
 import { profileConfig } from '@/config/profile';
@@ -21,12 +21,17 @@ export function Navbar() {
   const [active, setActive] = useState<Section | null>(null);
   const [compact, setCompact] = useState(false);
 
+  // Set while a tapped tab is scrolling there, so the lens doesn't stop at every section on the way.
+  const jumping = useRef(0);
+
   // Follow the scroll: shrink the bar and move the lens to the section on screen.
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setCompact(window.scrollY > 40);
+      // Two thresholds, so the bar doesn't flicker between sizes near the top.
+      setCompact((was) => window.scrollY > (was ? 16 : 72));
+      if (jumping.current) return;
       let current: Section | null = null;
       for (const { value } of sections) {
         const el = document.getElementById(value);
@@ -35,13 +40,31 @@ export function Navbar() {
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       setActive(atEnd ? 'contact' : current);
     };
+    const release = () => {
+      window.clearTimeout(jumping.current);
+      jumping.current = 0;
+    };
     const onScroll = () => {
+      // The tapped jump is over once scrolling has paused.
+      if (jumping.current) {
+        window.clearTimeout(jumping.current);
+        jumping.current = window.setTimeout(() => {
+          jumping.current = 0;
+          update();
+        }, 180);
+      }
       frame ||= requestAnimationFrame(update);
     };
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
+    // A wheel or a finger takes over from a tapped jump.
+    window.addEventListener('wheel', release, { passive: true });
+    window.addEventListener('touchstart', release, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchstart', release);
+      release();
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -49,6 +72,8 @@ export function Navbar() {
   // A click on a real anchor lets the smooth scroller handle the movement.
   const go = (value: Section) => {
     setActive(value);
+    window.clearTimeout(jumping.current);
+    jumping.current = window.setTimeout(() => (jumping.current = 0), 600);
     document.getElementById(`nav-${value}`)?.click();
   };
 

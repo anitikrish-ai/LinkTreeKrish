@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
 /** Eased wheel and anchor scrolling. Touch keeps the phone's own momentum. */
 export function SmoothScroll() {
