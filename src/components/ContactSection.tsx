@@ -1,7 +1,7 @@
 'use client';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -38,7 +38,7 @@ export function ContactSection() {
         viewport={{ once: true, margin: '-10px' }}
         transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
       >
-      <GlassCard tint={0.55} className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
+      <SurfaceCard className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
         <div className="flex flex-col gap-1">
           <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[#171717] dark:text-[#F5F5F7]">
             Have an ambitious project in mind?
@@ -75,7 +75,7 @@ export function ContactSection() {
             <ArrowUpRightIcon size={12} />
           </Link>
         </div>
-      </GlassCard>
+      </SurfaceCard>
       </motion.div>
     </section>
   );

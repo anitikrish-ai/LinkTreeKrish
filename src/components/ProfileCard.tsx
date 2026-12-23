@@ -1,7 +1,7 @@
 'use client';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { StatusBadge } from '@/components/StatusBadge';
 import React, { useState } from 'react';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { profileConfig } from '@/config/profile';
@@ -112,9 +112,9 @@ export function ProfileCard() {
         }
         className="relative mt-3.5"
       >
-        <GlassBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">
+        <StatusBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">
           {profileConfig.status.text}
-        </GlassBadge>
+        </StatusBadge>
       </motion.div>
     </motion.section>
   );

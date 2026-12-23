@@ -1,8 +1,8 @@
 'use client';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
-import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { SurfaceCard } from '@/components/SurfaceCard';
+import { StatusBadge } from '@/components/StatusBadge';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -50,7 +50,7 @@ export default function ContactPage() {
           className="border-b border-neutral-200 dark:border-neutral-800 pb-6"
         >
           <div className="relative mb-3">
-            <GlassBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">Open for Opportunities</GlassBadge>
+            <StatusBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">Open for Opportunities</StatusBadge>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Let&apos;s Build Something Memorable
@@ -66,7 +66,7 @@ export default function ContactPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, delay: 0.1 }}
         >
-      <GlassCard tint={0.55} className="p-6 rounded-2xl flex flex-col gap-4">
+      <SurfaceCard className="p-6 rounded-2xl flex flex-col gap-4">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-widest text-[#777777] dark:text-[#8E8E93]">
               Direct Inquiries
@@ -94,7 +94,7 @@ export default function ContactPage() {
             {copied ? 'Email Copied!' : email}
           </GlassButton>
           </div>
-      </GlassCard>
+      </SurfaceCard>
         </motion.div>
 
         {/* Social Direct Message Channels */}
@@ -110,7 +110,7 @@ export default function ContactPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {socialLinks.map((link) => (
-              <GlassCard key={link.id} tint={0.55} className="rounded-2xl">
+              <SurfaceCard key={link.id} className="rounded-2xl">
               <a
                 href={link.url}
                 target="_blank"
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 </div>
                 <ArrowUpRightIcon size={14} className="text-neutral-400 group-hover:text-[#6D9FEA] transition-colors" />
               </a>
-              </GlassCard>
+              </SurfaceCard>
             ))}
           </div>
         </motion.div>

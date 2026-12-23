@@ -1,6 +1,6 @@
 'use client';
 
-import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { StatusBadge } from '@/components/StatusBadge';
 import React, { useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion, useSpring, useMotionValue, useTransform, useScroll } from 'framer-motion';
 import Image from 'next/image';
@@ -140,7 +140,7 @@ export function HeroBanner() {
               className="absolute -bottom-2 -right-4"
               title="Status: Open to new projects"
             >
-              <GlassBadge speed={0.3} className="!bg-emerald-700">Online</GlassBadge>
+              <StatusBadge speed={0.3} className="!bg-emerald-700">Online</StatusBadge>
             </motion.div>
           )}
         </motion.div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { whatIDoPillars, PillarItem } from '@/config/whatIDo';
@@ -64,7 +64,7 @@ function PillarCard({ pillar, index }: { pillar: PillarItem; index: number }) {
         delay: index * 0.05,
       }}
     >
-      <GlassCard tint={0.55} className="h-full p-4 sm:p-5 rounded-2xl flex flex-col justify-between text-left group">
+      <SurfaceCard className="h-full p-4 sm:p-5 rounded-2xl flex flex-col justify-between text-left group">
       <div>
         <div className="flex items-center gap-3 mb-3">
           <div className="w-9 h-9 rounded-xl bg-neutral-100 dark:bg-[#1C1C20] flex items-center justify-center text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#6D9FEA] transition-colors shrink-0">
@@ -95,7 +95,7 @@ function PillarCard({ pillar, index }: { pillar: PillarItem; index: number }) {
           </span>
         ))}
       </div>
-      </GlassCard>
+      </SurfaceCard>
     </motion.div>
   );
 }

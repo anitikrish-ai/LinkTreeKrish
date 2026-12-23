@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
 import { profileConfig } from '@/config/profile';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
 
 const sections = [
@@ -94,7 +94,7 @@ export function Navbar() {
         <div
           className={`mx-auto transition-[max-width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${compact ? 'max-w-xl' : 'max-w-2xl'}`}
         >
-          <GlassCard blur={4} tint={0.45} className="flex items-center justify-between p-1.5 rounded-full pointer-events-auto">
+          <SurfaceCard className="flex items-center justify-between p-1.5 rounded-full pointer-events-auto">
             <Link
               href="/"
               className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D9FEA]"
@@ -109,15 +109,15 @@ export function Navbar() {
             <div className="hidden sm:block">{tabs('sm')}</div>
 
             <ThemeToggle />
-          </GlassCard>
+          </SurfaceCard>
         </div>
       </header>
 
       {/* Phones get the sections as a bottom bar. */}
       <nav aria-label="Page Navigation" className="sm:hidden fixed bottom-3 inset-x-0 z-40 flex justify-center px-2 pointer-events-none">
-        <GlassCard blur={6} tint={0.6} className="rounded-full pointer-events-auto">
+        <SurfaceCard className="rounded-full pointer-events-auto">
           {tabs('sm')}
-        </GlassCard>
+        </SurfaceCard>
       </nav>
 
       {sections.map(({ value }) => (

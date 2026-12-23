@@ -1,7 +1,7 @@
 'use client';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { socialLinks, SocialLink } from '@/config/socials';
@@ -56,7 +56,7 @@ function SocialCard({ link, index }: { link: SocialLink; index: number }) {
             }
       }
     >
-      <GlassCard tint={0.55} className="group flex items-center w-full p-3.5 sm:p-4 rounded-2xl select-none">
+      <SurfaceCard className="group flex items-center w-full p-3.5 sm:p-4 rounded-2xl select-none">
         {/* The link covers the whole card; the copy button sits above it. */}
         <a
           href={link.url}
@@ -110,7 +110,7 @@ function SocialCard({ link, index }: { link: SocialLink; index: number }) {
             <ArrowUpRightIcon size={16} />
           </span>
         </div>
-      </GlassCard>
+      </SurfaceCard>
     </motion.div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { SurfaceCard } from '@/components/SurfaceCard';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { profileConfig } from '@/config/profile';
@@ -23,7 +23,7 @@ export function AboutSection() {
         viewport={{ once: true, margin: '-10px' }}
         transition={{ duration: 0.25 }}
       >
-      <GlassCard tint={0.55} className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
+      <SurfaceCard className="p-5 sm:p-6 rounded-2xl flex flex-col gap-4 text-left">
         <p className="text-sm sm:text-base font-medium text-[#171717] dark:text-[#F5F5F7] leading-relaxed">
           {profileConfig.about.lead}
         </p>
@@ -48,7 +48,7 @@ export function AboutSection() {
             ))}
           </div>
         </div>
-      </GlassCard>
+      </SurfaceCard>
       </motion.div>
     </section>
   );
