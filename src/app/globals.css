@@ -60,7 +60,10 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
+}
+
+section[id], div[id='channels'] {
+  scroll-margin-top: 80px;
 }
 
 body {

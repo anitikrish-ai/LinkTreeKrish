@@ -2,6 +2,7 @@
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { GlassBadge } from '@/components/liquid-glass/glass-badge';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -48,11 +49,8 @@ export default function ContactPage() {
           transition={{ duration: 0.25, delay: 0.05 }}
           className="border-b border-neutral-200 dark:border-neutral-800 pb-6"
         >
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xs font-mono font-medium text-emerald-700 dark:text-emerald-400">
-              Open for Opportunities
-            </span>
+          <div className="relative mb-3">
+            <GlassBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">Open for Opportunities</GlassBadge>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Let&apos;s Build Something Memorable

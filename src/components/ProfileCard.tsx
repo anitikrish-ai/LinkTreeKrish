@@ -1,6 +1,7 @@
 'use client';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassBadge } from '@/components/liquid-glass/glass-badge';
 import React, { useState } from 'react';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { profileConfig } from '@/config/profile';
@@ -109,10 +110,11 @@ export function ProfileCard() {
             ? { duration: 0.2 }
             : { type: 'spring' as const, stiffness: 320, damping: 24, delay: 0.35 }
         }
-        className="mt-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300 text-xs font-medium"
+        className="relative mt-3.5"
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-        <span>{profileConfig.status.text}</span>
+        <GlassBadge speed={0.25} className="!w-52 !h-7 !bg-emerald-700">
+          {profileConfig.status.text}
+        </GlassBadge>
       </motion.div>
     </motion.section>
   );

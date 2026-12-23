@@ -1,5 +1,6 @@
 'use client';
 
+import { GlassBadge } from '@/components/liquid-glass/glass-badge';
 import React, { useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion, useSpring, useMotionValue, useTransform, useScroll } from 'framer-motion';
 import Image from 'next/image';
@@ -136,16 +137,10 @@ export function HeroBanner() {
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring' as const, stiffness: 420, damping: 22, delay: 0.35 }}
-              className="absolute -bottom-1 -right-1 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1D] border border-neutral-200 dark:border-neutral-800 shadow-apple-sm"
+              className="absolute -bottom-2 -right-4"
               title="Status: Open to new projects"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span className="text-[10px] font-medium tracking-tight text-neutral-700 dark:text-neutral-300">
-                Open
-              </span>
+              <GlassBadge speed={0.3} className="!bg-emerald-700">Online</GlassBadge>
             </motion.div>
           )}
         </motion.div>
